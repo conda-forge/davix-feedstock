@@ -4,18 +4,10 @@ Date: Wed, 26 Nov 2025 15:58:44 +0100
 Subject: [PATCH] Replace CMake variable with imported target
 
 ---
- src/CMakeLists.txt            | 4 ++--
- src/tools/CMakeLists.txt      | 8 ++++----
- test/bench/CMakeLists.txt     | 2 +-
- test/slow-unit/CMakeLists.txt | 2 +-
- test/unit/CMakeLists.txt      | 2 +-
- 5 files changed, 9 insertions(+), 9 deletions(-)
-
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index e7fd99d5..16d8d7c5 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -111,7 +111,7 @@ target_link_libraries(libdavix
+@@ -111,7 +111,7 @@
    PRIVATE ${libcurl}
    PUBLIC ${LIBSSL_PKG_LIBRARIES}
           ${LIBXML2_LIBRARIES}
@@ -23,21 +15,20 @@ index e7fd99d5..16d8d7c5 100644
 +         Threads::Threads
           ${CMAKE_DL_LIBS}
           ${UUID_LIBRARIES}
-          z
-@@ -152,7 +152,7 @@ target_link_libraries(libdavix_static
+          ${SECURE_TRANSPORT_LIBRARIES}
+@@ -152,7 +152,7 @@
    PRIVATE ${libcurl}
-   PUBLIC  ${LIBSSL_PKG_LIBRARIES}
-           ${LIBXML2_LIBRARIES}
--          ${CMAKE_THREAD_LIBS_INIT}
-+          Threads::Threads
-           ${CMAKE_DL_LIBS}
-           ${UUID_LIBRARIES}
-           z
+   PUBLIC ${LIBSSL_PKG_LIBRARIES}
+          ${LIBXML2_LIBRARIES}
+-         ${CMAKE_THREAD_LIBS_INIT}
++         Threads::Threads
+          ${CMAKE_DL_LIBS}
+          ${UUID_LIBRARIES}
+          ${SECURE_TRANSPORT_LIBRARIES}
 diff --git a/src/tools/CMakeLists.txt b/src/tools/CMakeLists.txt
-index 4bc31940..f15a02a4 100644
 --- a/src/tools/CMakeLists.txt
 +++ b/src/tools/CMakeLists.txt
-@@ -28,7 +28,7 @@ set_target_properties(davix_tool PROPERTIES
+@@ -28,7 +28,7 @@
  ## davix ls cmd line
  add_executable(davix_ls_tool davix_tool_ls_main.cpp)
  
@@ -46,7 +37,7 @@ index 4bc31940..f15a02a4 100644
  set_target_properties(davix_ls_tool PROPERTIES
                                  OUTPUT_NAME "davix-ls")
  
-@@ -36,14 +36,14 @@ set_target_properties(davix_ls_tool PROPERTIES
+@@ -36,14 +36,14 @@
  ## davix get cmd line
  add_executable(davix_get_tool davix_tool_get_main.cpp)
  
@@ -63,7 +54,7 @@ index 4bc31940..f15a02a4 100644
  set_target_properties(davix_put_tool PROPERTIES
                                  OUTPUT_NAME "davix-put")
  
-@@ -58,7 +58,7 @@ set_target_properties(davix_mkdir_tool PROPERTIES
+@@ -58,7 +58,7 @@
  ## davix rm cmd line
  add_executable(davix_rm_tool davix_tool_rm_main.cpp)
  
@@ -73,10 +64,9 @@ index 4bc31940..f15a02a4 100644
                                  OUTPUT_NAME "davix-rm")
  
 diff --git a/test/bench/CMakeLists.txt b/test/bench/CMakeLists.txt
-index 6a2c920e..f2faf028 100644
 --- a/test/bench/CMakeLists.txt
 +++ b/test/bench/CMakeLists.txt
-@@ -7,7 +7,7 @@ LIST(APPEND src_davix_bench "davix_bench.cpp" "chunk_queue.cpp")
+@@ -7,7 +7,7 @@
  #include_directories(/usr/include/davix)
  
  add_executable(davix-bench ${src_davix_bench})
@@ -86,10 +76,9 @@ index 6a2c920e..f2faf028 100644
  function(test_read url opt input)
      add_test(test_bench_read_${url} davix-bench ${opt} ${url} ${input})
 diff --git a/test/slow-unit/CMakeLists.txt b/test/slow-unit/CMakeLists.txt
-index bf5571d6..64ad10d9 100644
 --- a/test/slow-unit/CMakeLists.txt
 +++ b/test/slow-unit/CMakeLists.txt
-@@ -24,7 +24,7 @@ target_link_libraries(davix-slow-unit-tests
+@@ -24,7 +24,7 @@
    libdavix
    GTest::GTest
    GTest::Main
@@ -99,10 +88,9 @@ index bf5571d6..64ad10d9 100644
  )
  
 diff --git a/test/unit/CMakeLists.txt b/test/unit/CMakeLists.txt
-index b2b3145a..0493eef5 100644
 --- a/test/unit/CMakeLists.txt
 +++ b/test/unit/CMakeLists.txt
-@@ -40,7 +40,7 @@ target_link_libraries(davix-unit-tests
+@@ -40,7 +40,7 @@
    libdavix
    GTest::GTest
    GTest::Main
@@ -111,6 +99,3 @@ index b2b3145a..0493eef5 100644
    ${LIBSSL_PKG_LIBRARIES}
  )
  
--- 
-2.52.0
-
