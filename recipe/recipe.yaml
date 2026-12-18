@@ -35,7 +35,7 @@ requirements:
     - ninja
     - git
     - python >=3.9
-    - pkg-config
+    - pkgconf
     - gsoap
   host:
     - gtest
