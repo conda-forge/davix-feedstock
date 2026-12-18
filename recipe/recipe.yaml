@@ -12,10 +12,7 @@ source:
   url: https://github.com/cern-fts/davix/releases/download/R_${{ version }}/davix-${{ version | replace('_', '.') }}.tar.gz
   sha256: cf68461550fcd8fd88320658a42c55c7e7f6653e2be1461dfa95013adc56cced
   patches:
-    - 0001-system-curl.patch
     - 0002-Fix-lib-suffix.patch
-    - 0003-Get-rid-of-forced-C-11.patch
-    - 0004-gh-pr-141.patch
     - 0005-Replace-CMake-variable-with-imported-target.patch
 
 build:
@@ -48,6 +45,7 @@ requirements:
     - libxml2-devel
     - libuuid
     - zlib
+    - nlohmann_json
   run:
     - openssl
     - libcurl
