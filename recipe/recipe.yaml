@@ -44,6 +44,8 @@ requirements:
     - curl
     - libxml2-devel
     - libuuid
+    - if: linux
+      then: libuuid-static
     - zlib
     - nlohmann_json
   run:
